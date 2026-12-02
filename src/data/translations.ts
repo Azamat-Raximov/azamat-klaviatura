@@ -1,25 +1,9 @@
 import type { Lang } from "@/components/language-switcher";
 
-export type AccentKey = "purple" | "blue" | "orange" | "green";
-
-export interface AlphabetCardData {
-  id: AccentKey;
-  from: string;
-  to: string;
-  upperFrom: string;
-  upperTo: string;
-  title: string;
-  description: string;
-  examples: [string, string][];
-  sampleInput: string;
-  ctaLabel: string;
-}
-
 export interface SiteCopy {
   nav: {
-    features: string;
-    alphabet: string;
     demo: string;
+    features: string;
     howItWorks: string;
     faq: string;
     download: string;
@@ -33,24 +17,11 @@ export interface SiteCopy {
     trio: [string, string, string];
     primaryCta: string;
     metaNote: string;
-    sandbox: {
-      badge: string;
-      statusActive: string;
-      statusPaused: string;
-      placeholder: string;
-      trySample: string;
-      clear: string;
-      sampleText: string;
-      hint: string;
-    };
-    tray: {
-      active: string;
-      paused: string;
-      togglePause: string;
-      toggleResume: string;
-      testWindow: string;
-      autostart: string;
-    };
+    videoTitle: string;
+    videoBadge: string;
+    securityBefore: string;
+    securityLink: string;
+    securityAfter: string;
   };
   metrics: {
     value: string;
@@ -59,13 +30,16 @@ export interface SiteCopy {
   promo: {
     title: string;
     subtitle: string;
-    downloadLabel: string;
     downloadTop: string;
-    githubLabel: string;
+    downloadLabel: string;
     githubTop: string;
-    securityBefore: string;
-    securityLink: string;
-    securityAfter: string;
+    githubLabel: string;
+    trayTitle: string;
+    trayActive: string;
+    trayPause: string;
+    trayTest: string;
+    trayAutostart: string;
+    trayExit: string;
   };
   why: {
     badge: string;
@@ -75,12 +49,6 @@ export interface SiteCopy {
       title: string;
       description: string;
     }[];
-  };
-  alphabet: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    items: AlphabetCardData[];
   };
   howItWorks: {
     badge: string;
@@ -118,9 +86,8 @@ export interface SiteCopy {
 export const COPY: Record<Lang, SiteCopy> = {
   uz: {
     nav: {
-      features: "Imkoniyatlar",
-      alphabet: "Yangi alifbo",
       demo: "Video",
+      features: "Imkoniyatlar",
       howItWorks: "Qanday ishlaydi",
       faq: "FAQ",
       download: "Yuklab olish",
@@ -134,24 +101,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       trio: ["Tez", "Xavfsiz", "Bepul"],
       primaryCta: "Dasturni yuklash",
       metaNote: "Windows 10 / 11 · 100% bepul va ochiq kodli",
-      sandbox: {
-        badge: "Jonli sinov oynasi",
-        statusActive: "Faol",
-        statusPaused: "Pauzada",
-        placeholder: "Shu yerda yozib sinab ko'ring: o'zbekiston, shahar, g'alaba, chiroyli...",
-        trySample: "Namuna matn",
-        clear: "Tozalash",
-        sampleText: "O'zbekiston shaharlari g'oyat chiroyli!",
-        hint: "o', g', sh, ch yozing — darhol ö, ğ, ş, ç ga aylanadi",
-      },
-      tray: {
-        active: "Azamat Klaviatura: Faol",
-        paused: "Azamat Klaviatura: Pauza",
-        togglePause: "Vaqtincha to'xtatish (Pauza)",
-        toggleResume: "Qayta yoqish (Faol)",
-        testWindow: "Sinov oynasini ochish...",
-        autostart: "Windows bilan birga ishga tushish",
-      },
+      videoTitle: "Dastur qanday ishlaydi",
+      videoBadge: "Demo video",
+      securityBefore: "*dastur 100% xavfsiz va uni ochiq kodini ",
+      securityLink: "github sahifada",
+      securityAfter: " ko'rishingiz mumkin",
     },
     metrics: [
       { value: "4 ta harf", label: "o' → ö, g' → ğ, sh → ş, ch → ç" },
@@ -159,22 +113,25 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: "Windows 10/11", label: "Istalgan dasturda ishlaydi" },
     ],
     promo: {
-      title: "Dastur qanday ishlashini ko'ring.",
+      title: "Bir marta o'rnating — hamma joyda ishlaydi.",
       subtitle:
-        "Bir marta o'rnating va barcha dasturlarda — Telegram, Word, brauzer hamda bloknotda — yangi o'zbek alifbosida bemalol yozing.",
+        "Kompyuterning orqa fonida (tray rejimida) jimgina ishlaydi, barcha tutuq belgilarini (' ` ’ ʻ) tushunadi va kirill yozuvini buzmaydi.",
       downloadTop: "Windows 10 / 11",
       downloadLabel: "Azamat-klaviatura.exe",
       githubTop: "Ochiq manba kodi",
       githubLabel: "GitHub sahifasi",
-      securityBefore: "*dastur 100% xavfsiz va uni ochiq kodini ",
-      securityLink: "github sahifada",
-      securityAfter: " ko'rishingiz mumkin",
+      trayTitle: "Azamat Klaviatura",
+      trayActive: "Azamat Klaviatura: Faol",
+      trayPause: "Vaqtincha to'xtatish (Pauza)",
+      trayTest: "Sinov oynasini ochish...",
+      trayAutostart: "Windows bilan birga ishga tushish",
+      trayExit: "Chiqish (Yopish)",
     },
     why: {
       badge: "Imkoniyatlar",
       title: "Nega aynan Azamat Klaviatura?",
       subtitle:
-        "Kundalik ishingizga xalaqit bermaydigan, aqlli va engil Windows dasturi bilan yangi alifboga soniyalarda o'ting.",
+        "Kundalik ishingizga xalaqit bermaydigan, aqlli va yengil Windows dasturi bilan yangi alifboga soniyalarda o'ting.",
       cards: [
         {
           title: "Istalgan dasturda ishlaydi",
@@ -189,79 +146,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         {
           title: "Aqlli xotira va Kirill himoyasi",
           description:
-            "Backspace bilan xatoni o'chirsangiz ham to'g'ri almashtiradi, barcha tutuq belgilarini (' ` ’ ʻ) tushunadi va ruscha so'zlarni buzmaydi.",
-        },
-      ],
-    },
-    alphabet: {
-      badge: "Yangi alifbo",
-      title: "Barcha 4 ta yangi harf avtomatik almashtiriladi",
-      subtitle:
-        "Kichik va katta harflar birdek aniq ishlaydi — qo'shimcha tugma bosish yoki klaviatura tilini o'zgartirish shart emas.",
-      items: [
-        {
-          id: "purple",
-          from: "o'",
-          to: "ö",
-          upperFrom: "O'",
-          upperTo: "Ö",
-          title: "o' → ö  va  O' → Ö",
-          description:
-            "Tutuq belgisining barcha turlarini (' , ` , ’ , ʻ) taniydi. Oddiy o' yozishingiz bilan darhol ö ga aylanadi.",
-          examples: [
-            ["O'zbekiston", "Özbekiston"],
-            ["o'qish", "öqiş"],
-          ],
-          sampleInput: "O'zbekiston yoshlari o'qishga intiladi",
-          ctaLabel: "Sinab ko'rish",
-        },
-        {
-          id: "blue",
-          from: "g'",
-          to: "ğ",
-          upperFrom: "G'",
-          upperTo: "Ğ",
-          title: "g' → ğ  va  G' → Ğ",
-          description:
-            "Kichik g' ham, katta G' ham avtomatik ğ / Ğ harfiga o'tadi. Barcha apostrof belgilari to'liq qo'llab-quvvatlanadi.",
-          examples: [
-            ["g'alaba", "ğalaba"],
-            ["G'afur", "Ğafur"],
-          ],
-          sampleInput: "G'oyat go'zal g'alaba muborak!",
-          ctaLabel: "Sinab ko'rish",
-        },
-        {
-          id: "orange",
-          from: "sh",
-          to: "ş",
-          upperFrom: "Sh / SH",
-          upperTo: "Ş",
-          title: "sh → ş  va  Sh / SH → Ş",
-          description:
-            "Ikki harfli sh birikmasi bir zumda ş harfiga aylanadi. Katta Sh va SH ham mos ravishda Ş ga o'zgaradi.",
-          examples: [
-            ["shahar", "şahar"],
-            ["Toshkent", "Toşkent"],
-          ],
-          sampleInput: "Toshkent shahri kundan-kunga yashnamoqda",
-          ctaLabel: "Sinab ko'rish",
-        },
-        {
-          id: "green",
-          from: "ch",
-          to: "ç",
-          upperFrom: "Ch / CH",
-          upperTo: "Ç",
-          title: "ch → ç  va  Ch / CH → Ç",
-          description:
-            "Har qanday matnda ch birikmasini darhol ç ga, Ch va CH ni esa Ç ga almashtiradi. Backspace bilan tuzatishda ham adashmaydi.",
-          examples: [
-            ["chiroyli", "çiroyli"],
-            ["Chorsu", "Çorsu"],
-          ],
-          sampleInput: "Chorsuda chiroyli choyxonalar ko'p",
-          ctaLabel: "Sinab ko'rish",
+            "Backspace bilan xatoni o'chirsangiz ham to'g'ri almashtiradi, katta harflar (Ö, Ğ, Ş, Ç) va barcha tutuq belgilarini (' ` ’ ʻ) tushunadi, ruscha so'zlarni buzmaydi.",
         },
       ],
     },
@@ -285,7 +170,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: "Istalgan payt boshqaring",
-          description: "Pastki o'ng burchakdagi menyu orqali pauza qiling, qayta yoqing yoki avtoyuklanishni sozlang.",
+          description:
+            "Pastki o'ng burchakdagi menyu orqali pauza qiling, qayta yoqing yoki avtoyuklanishni sozlang.",
         },
       ],
     },
@@ -335,9 +221,8 @@ export const COPY: Record<Lang, SiteCopy> = {
 
   en: {
     nav: {
-      features: "Features",
-      alphabet: "New Alphabet",
       demo: "Demo",
+      features: "Features",
       howItWorks: "How it works",
       faq: "FAQ",
       download: "Download",
@@ -351,24 +236,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       trio: ["Fast", "Safe", "Free"],
       primaryCta: "Download the app",
       metaNote: "Windows 10 / 11 · 100% Free & Open Source",
-      sandbox: {
-        badge: "Live interactive preview",
-        statusActive: "Active",
-        statusPaused: "Paused",
-        placeholder: "Try typing here: o'zbekiston, shahar, g'alaba, chiroyli...",
-        trySample: "Try sample",
-        clear: "Clear",
-        sampleText: "O'zbekiston shaharlari g'oyat chiroyli!",
-        hint: "Type o', g', sh, ch — they instantly turn into ö, ğ, ş, ç",
-      },
-      tray: {
-        active: "Azamat Klaviatura: Active",
-        paused: "Azamat Klaviatura: Paused",
-        togglePause: "Pause temporarily",
-        toggleResume: "Resume conversion",
-        testWindow: "Open test window...",
-        autostart: "Start automatically with Windows",
-      },
+      videoTitle: "How it works",
+      videoBadge: "Demo video",
+      securityBefore: "*the app is 100% safe and you can inspect its open source code on the ",
+      securityLink: "GitHub page",
+      securityAfter: "",
     },
     metrics: [
       { value: "4 Letters", label: "o' → ö, g' → ğ, sh → ş, ch → ç" },
@@ -376,16 +248,19 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: "Windows 10/11", label: "Works in any desktop app" },
     ],
     promo: {
-      title: "See how it works in seconds.",
+      title: "Install once — works everywhere on Windows.",
       subtitle:
-        "Install once and type effortlessly in the new Uzbek alphabet inside Telegram, Microsoft Word, browsers, and Notepad.",
+        "Runs quietly in your system tray, recognizes every apostrophe type (' ` ’ ʻ), and never breaks Russian words on a Cyrillic keyboard.",
       downloadTop: "Download for Windows 10/11",
       downloadLabel: "Azamat-klaviatura.exe",
       githubTop: "Inspect source code",
       githubLabel: "View on GitHub",
-      securityBefore: "*the app is 100% safe and you can inspect its open source code on the ",
-      securityLink: "GitHub page",
-      securityAfter: "",
+      trayTitle: "Azamat Klaviatura",
+      trayActive: "Azamat Klaviatura: Active",
+      trayPause: "Pause temporarily",
+      trayTest: "Open test window...",
+      trayAutostart: "Start automatically with Windows",
+      trayExit: "Exit",
     },
     why: {
       badge: "Features",
@@ -406,79 +281,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         {
           title: "Smart memory & Cyrillic safe",
           description:
-            "Keeps converting accurately even after Backspace fixes, understands every apostrophe (' ` ’ ʻ), and never breaks Russian words.",
-        },
-      ],
-    },
-    alphabet: {
-      badge: "New Alphabet",
-      title: "All Four Core Letters Converted Automatically",
-      subtitle:
-        "Both lowercase and uppercase letters convert instantly — no extra keyboard layouts or hotkeys to memorize.",
-      items: [
-        {
-          id: "purple",
-          from: "o'",
-          to: "ö",
-          upperFrom: "O'",
-          upperTo: "Ö",
-          title: "o' → ö  and  O' → Ö",
-          description:
-            "Recognizes every apostrophe variant (' , ` , ’ , ʻ). Just type o' normally and get ö immediately.",
-          examples: [
-            ["O'zbekiston", "Özbekiston"],
-            ["o'qish", "öqiş"],
-          ],
-          sampleInput: "O'zbekiston yoshlari o'qishga intiladi",
-          ctaLabel: "Try it live",
-        },
-        {
-          id: "blue",
-          from: "g'",
-          to: "ğ",
-          upperFrom: "G'",
-          upperTo: "Ğ",
-          title: "g' → ğ  and  G' → Ğ",
-          description:
-            "Automatically converts lowercase g' and uppercase G' into ğ / Ğ with full support for all apostrophe keys.",
-          examples: [
-            ["g'alaba", "ğalaba"],
-            ["G'afur", "Ğafur"],
-          ],
-          sampleInput: "G'oyat go'zal g'alaba muborak!",
-          ctaLabel: "Try it live",
-        },
-        {
-          id: "orange",
-          from: "sh",
-          to: "ş",
-          upperFrom: "Sh / SH",
-          upperTo: "Ş",
-          title: "sh → ş  and  Sh / SH → Ş",
-          description:
-            "Turns the two-letter sh digraph into ş on the fly, preserving capitalization for Sh and SH as Ş.",
-          examples: [
-            ["shahar", "şahar"],
-            ["Toshkent", "Toşkent"],
-          ],
-          sampleInput: "Toshkent shahri kundan-kunga yashnamoqda",
-          ctaLabel: "Try it live",
-        },
-        {
-          id: "green",
-          from: "ch",
-          to: "ç",
-          upperFrom: "Ch / CH",
-          upperTo: "Ç",
-          title: "ch → ç  and  Ch / CH → Ç",
-          description:
-            "Converts ch to ç and Ch / CH to Ç effortlessly in any window, even after fixing typos with Backspace.",
-          examples: [
-            ["chiroyli", "çiroyli"],
-            ["Chorsu", "Çorsu"],
-          ],
-          sampleInput: "Chorsuda chiroyli choyxonalar ko'p",
-          ctaLabel: "Try it live",
+            "Keeps converting accurately after Backspace fixes, handles capitals (Ö, Ğ, Ş, Ç) and all apostrophes (' ` ’ ʻ), and never breaks Russian words.",
         },
       ],
     },
@@ -502,7 +305,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: "Control from tray",
-          description: "Right-click the bottom-right tray icon anytime to pause, resume, or toggle autostart.",
+          description:
+            "Right-click the bottom-right tray icon anytime to pause, resume, or toggle autostart.",
         },
       ],
     },
@@ -541,8 +345,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       caption: "Windows 10 / 11 · Free · Open Source",
     },
     footer: {
-      tagline:
-        "Automatic new Uzbek alphabet converter for Windows. Simple. Fast. Reliable.",
+      tagline: "Automatic new Uzbek alphabet converter for Windows. Simple. Fast. Reliable.",
       rights: "Azamat Raximov. All rights reserved.",
       credit: "Open-source utility built for Windows 10 / 11.",
       telegramLabel: "Telegram: @azamat_442",
@@ -552,9 +355,8 @@ export const COPY: Record<Lang, SiteCopy> = {
 
   ru: {
     nav: {
-      features: "Возможности",
-      alphabet: "Новый алфавит",
       demo: "Видео",
+      features: "Возможности",
       howItWorks: "Как работает",
       faq: "FAQ",
       download: "Скачать",
@@ -568,24 +370,11 @@ export const COPY: Record<Lang, SiteCopy> = {
       trio: ["Быстро", "Безопасно", "Бесплатно"],
       primaryCta: "Скачать программу",
       metaNote: "Windows 10 / 11 · 100% бесплатно и с открытым кодом",
-      sandbox: {
-        badge: "Интерактивная проверка",
-        statusActive: "Активно",
-        statusPaused: "Пауза",
-        placeholder: "Попробуйте набрать здесь: o'zbekiston, shahar, g'alaba, chiroyli...",
-        trySample: "Пример текста",
-        clear: "Очистить",
-        sampleText: "O'zbekiston shaharlari g'oyat chiroyli!",
-        hint: "Введите o', g', sh, ch — они сразу станут ö, ğ, ş, ç",
-      },
-      tray: {
-        active: "Azamat Klaviatura: Активно",
-        paused: "Azamat Klaviatura: Пауза",
-        togglePause: "Временно приостановить (Пауза)",
-        toggleResume: "Возобновить работу",
-        testWindow: "Открыть окно проверки...",
-        autostart: "Автозапуск вместе с Windows",
-      },
+      videoTitle: "Как это работает",
+      videoBadge: "Демо-видео",
+      securityBefore: "*программа на 100% безопасна — её открытый исходный код доступен на ",
+      securityLink: "странице GitHub",
+      securityAfter: "",
     },
     metrics: [
       { value: "4 буквы", label: "o' → ö, g' → ğ, sh → ş, ch → ç" },
@@ -593,16 +382,19 @@ export const COPY: Record<Lang, SiteCopy> = {
       { value: "Windows 10/11", label: "Работает в любой программе" },
     ],
     promo: {
-      title: "Посмотрите, как это работает.",
+      title: "Запустите один раз — работает везде.",
       subtitle:
-        "Запустите один раз и свободно печатайте на новом узбекском алфавите в Telegram, Microsoft Word, браузере и блокноте.",
+        "Тихо сидит в системном трее Windows, понимает все виды апострофа (' ` ’ ʻ) и совершенно не портит русские слова на кириллице.",
       downloadTop: "Скачать для Windows 10/11",
       downloadLabel: "Azamat-klaviatura.exe",
       githubTop: "Открытый исходный код",
       githubLabel: "Открыть GitHub",
-      securityBefore: "*программа на 100% безопасна — её открытый исходный код доступен на ",
-      securityLink: "странице GitHub",
-      securityAfter: "",
+      trayTitle: "Azamat Klaviatura",
+      trayActive: "Azamat Klaviatura: Активно",
+      trayPause: "Временно приостановить (Пауза)",
+      trayTest: "Открыть окно проверки...",
+      trayAutostart: "Автозапуск вместе с Windows",
+      trayExit: "Выход",
     },
     why: {
       badge: "Возможности",
@@ -623,87 +415,14 @@ export const COPY: Record<Lang, SiteCopy> = {
         {
           title: "Умная память и защита кириллицы",
           description:
-            "Корректно заменяет даже после исправления через Backspace, понимает все виды апострофа (' ` ’ ʻ) и не портит русские слова.",
-        },
-      ],
-    },
-    alphabet: {
-      badge: "Новый алфавит",
-      title: "Все 4 новые буквы заменяются автоматически",
-      subtitle:
-        "Строчные и заглавные буквы работают одинаково точно — без переключения раскладки и лишних клавиш.",
-      items: [
-        {
-          id: "purple",
-          from: "o'",
-          to: "ö",
-          upperFrom: "O'",
-          upperTo: "Ö",
-          title: "o' → ö  и  O' → Ö",
-          description:
-            "Понимает любые виды апострофа (' , ` , ’ , ʻ). Просто наберите o' как обычно — и сразу получите ö.",
-          examples: [
-            ["O'zbekiston", "Özbekiston"],
-            ["o'qish", "öqiş"],
-          ],
-          sampleInput: "O'zbekiston yoshlari o'qishga intiladi",
-          ctaLabel: "Попробовать",
-        },
-        {
-          id: "blue",
-          from: "g'",
-          to: "ğ",
-          upperFrom: "G'",
-          upperTo: "Ğ",
-          title: "g' → ğ  и  G' → Ğ",
-          description:
-            "Строчная g' и заглавная G' автоматически превращаются в ğ и Ğ с поддержкой всех вариантов апострофа.",
-          examples: [
-            ["g'alaba", "ğalaba"],
-            ["G'afur", "Ğafur"],
-          ],
-          sampleInput: "G'oyat go'zal g'alaba muborak!",
-          ctaLabel: "Попробовать",
-        },
-        {
-          id: "orange",
-          from: "sh",
-          to: "ş",
-          upperFrom: "Sh / SH",
-          upperTo: "Ş",
-          title: "sh → ş  и  Sh / SH → Ş",
-          description:
-            "Сочетание sh моментально заменяется на ş, а заглавные Sh и SH автоматически становятся Ş.",
-          examples: [
-            ["shahar", "şahar"],
-            ["Toshkent", "Toşkent"],
-          ],
-          sampleInput: "Toshkent shahri kundan-kunga yashnamoqda",
-          ctaLabel: "Попробовать",
-        },
-        {
-          id: "green",
-          from: "ch",
-          to: "ç",
-          upperFrom: "Ch / CH",
-          upperTo: "Ç",
-          title: "ch → ç  и  Ch / CH → Ç",
-          description:
-            "Мгновенно переводит ch в ç, а Ch и CH в Ç в любом окне — даже если вы исправили опечатку через Backspace.",
-          examples: [
-            ["chiroyli", "çiroyli"],
-            ["Chorsu", "Çorsu"],
-          ],
-          sampleInput: "Chorsuda chiroyli choyxonalar ko'p",
-          ctaLabel: "Попробовать",
+            "Корректно заменяет даже после Backspace, поддерживает заглавные (Ö, Ğ, Ş, Ç) и все виды апострофа (' ` ’ ʻ), не портит русские слова.",
         },
       ],
     },
     howItWorks: {
       badge: "Как это работает",
       title: "Начните за 4 простых шага",
-      subtitle:
-        "Никаких сложных настроек — скачайте, запустите один раз и начните печатать.",
+      subtitle: "Никаких сложных настроек — скачайте, запустите один раз и начните печатать.",
       steps: [
         {
           title: "Скачайте программу",
@@ -719,7 +438,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           title: "Управляйте из трея",
-          description: "Через меню в правом нижнем углу можно ставить паузу, включать снова и настраивать автозапуск.",
+          description:
+            "Через меню в правом нижнем углу можно ставить паузу, включать снова и настраивать автозапуск.",
         },
       ],
     },

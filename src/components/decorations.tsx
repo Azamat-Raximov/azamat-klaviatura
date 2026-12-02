@@ -1,32 +1,12 @@
 export function BrandMark({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <span
-      className={`custom-primary-gradient inline-flex shrink-0 items-center justify-center rounded-[12px] border border-primary/80 text-white shadow-xs ${className}`}
-      aria-hidden
-    >
-      <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none">
-        <rect
-          x="4.5"
-          y="8.5"
-          width="27"
-          height="19"
-          rx="5.5"
-          stroke="currentColor"
-          strokeWidth="2.2"
-        />
-        <text
-          x="18"
-          y="22"
-          textAnchor="middle"
-          fill="currentColor"
-          fontSize="13.5"
-          fontWeight="700"
-          fontFamily="Urbanist, Manrope, sans-serif"
-        >
-          ş
-        </text>
-      </svg>
-    </span>
+    <img
+      src="/app-icon.png"
+      alt="Azamat Klaviatura"
+      width={40}
+      height={40}
+      className={`shrink-0 rounded-[11px] object-contain shadow-xs ${className}`}
+    />
   );
 }
 

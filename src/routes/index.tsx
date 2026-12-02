@@ -1,16 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  Check,
   ChevronRight,
   Cpu,
   Download,
   ExternalLink,
   Keyboard,
   Layers,
+  LogOut,
   Menu,
   Monitor,
+  Pause,
+  Play,
   ShieldCheck,
   Sparkles,
+  Terminal,
   X,
 } from "lucide-react";
 import { LanguageSwitcher, type Lang } from "@/components/language-switcher";
@@ -29,8 +34,7 @@ import {
   TelegramIcon,
   WinLogo,
 } from "@/components/decorations";
-import { LiveConverterCard, convertNewUzbek } from "@/components/live-converter-card";
-import { COPY, type AccentKey } from "@/data/translations";
+import { COPY } from "@/data/translations";
 
 const SITE_URL = "https://azamat-klaviatura.vercel.app";
 const DOWNLOAD_URL =
@@ -96,91 +100,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const ACCENT_STYLES: Record<
-  AccentKey,
-  {
-    text: string;
-    bg: string;
-    button: string;
-    border: string;
-    chip: string;
-  }
-> = {
-  purple: {
-    text: "text-skill-purple",
-    bg: "bg-skill-purple-bg",
-    button: "bg-skill-purple hover:bg-skill-purple/90",
-    border: "border-skill-purple/20",
-    chip: "bg-skill-purple-bg text-skill-purple",
-  },
-  blue: {
-    text: "text-skill-blue",
-    bg: "bg-skill-blue-bg",
-    button: "bg-skill-blue hover:bg-skill-blue/90",
-    border: "border-skill-blue/20",
-    chip: "bg-skill-blue-bg text-skill-blue",
-  },
-  orange: {
-    text: "text-skill-orange",
-    bg: "bg-skill-orange-bg",
-    button: "bg-skill-orange hover:bg-skill-orange/90",
-    border: "border-skill-orange/20",
-    chip: "bg-skill-orange-bg text-skill-orange",
-  },
-  green: {
-    text: "text-skill-green",
-    bg: "bg-skill-green-bg",
-    button: "bg-skill-green hover:bg-skill-green/90",
-    border: "border-skill-green/20",
-    chip: "bg-skill-green-bg text-skill-green",
-  },
-};
-
-function LazyVideo() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [started, setStarted] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setStarted(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="aspect-video w-full overflow-hidden rounded-[24px] border-4 border-white/25 bg-[#0f172a] shadow-[0_24px_64px_rgba(15,23,42,0.28)]"
-    >
-      {started && (
-        <iframe
-          className="h-full w-full"
-          src="https://www.youtube.com/embed/svgKiBKf1m0?autoplay=1&mute=1&loop=1&playlist=svgKiBKf1m0&rel=0"
-          title="Azamat Klaviatura"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      )}
-    </div>
-  );
-}
-
 function Index() {
   const [lang, setLang] = useState<Lang>("uz");
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sandboxText, setSandboxText] = useState("");
-  const [sandboxPaused, setSandboxPaused] = useState(false);
-  const sandboxRef = useRef<HTMLTextAreaElement>(null);
 
   const t = COPY[lang];
 
@@ -196,27 +119,18 @@ function Index() {
   }, []);
 
   const navLinks = [
-    { href: "#features", label: t.nav.features },
-    { href: "#alphabet", label: t.nav.alphabet },
     { href: "#demo", label: t.nav.demo },
+    { href: "#features", label: t.nav.features },
     { href: "#how-it-works", label: t.nav.howItWorks },
     { href: "#faq", label: t.nav.faq },
   ];
-
-  const handleTryLetter = (sampleInput: string) => {
-    setSandboxPaused(false);
-    setSandboxText(convertNewUzbek(sampleInput));
-    const el = document.getElementById("live-sandbox");
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
-    window.setTimeout(() => sandboxRef.current?.focus(), 450);
-  };
 
   const metricIcons = [Keyboard, ShieldCheck, Monitor];
   const whyIcons = [Layers, Cpu, Sparkles];
 
   return (
     <div className="min-h-screen bg-background font-sans text-black-primary">
-      {/* Floating White Pill Navbar (Exact Score Up pattern) */}
+      {/* Floating White Pill Navbar (Score Up layout + real Azamat Klaviatura icon) */}
       <header
         className={`fixed right-0 left-0 z-50 px-3 transition-all duration-300 ease-in-out md:px-5 ${
           scrolled ? "top-[10px]" : "top-[16px] lg:top-[32px]"
@@ -300,14 +214,17 @@ function Index() {
       </header>
 
       <main>
-        {/* 1. HERO SECTION (#f7f8fa + dotted wireframe globe bottom-right) */}
-        <section className="relative overflow-hidden bg-background pt-[132px] pb-[84px] lg:pt-[180px] lg:pb-[116px]">
+        {/* 1. HERO SECTION (#f7f8fa + 3D dotted globe + YouTube demo video) */}
+        <section
+          id="demo"
+          className="relative scroll-mt-24 overflow-hidden bg-background pt-[132px] pb-[88px] lg:pt-[180px] lg:pb-[124px]"
+        >
           <DottedGlobe className="absolute -right-24 -bottom-24 w-[680px] opacity-90 lg:-right-10 lg:-bottom-20 lg:w-[820px]" />
 
           <div className="relative z-10 mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-10">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
               {/* Left Copy Column */}
-              <div className="max-w-[600px]">
+              <div className="max-w-[600px] lg:col-span-6">
                 <h1 className="text-[42px] leading-[1.18] font-semibold tracking-[-0.02em] text-black-primary sm:text-[52px] lg:text-[62px] lg:leading-[1.18]">
                   {t.hero.title}
                 </h1>
@@ -343,22 +260,57 @@ function Index() {
                 </div>
               </div>
 
-              {/* Right Interactive Overlapping Mockups */}
-              <div>
-                <LiveConverterCard
-                  copy={t.hero}
-                  value={sandboxText}
-                  onChange={setSandboxText}
-                  paused={sandboxPaused}
-                  onTogglePause={() => setSandboxPaused((p) => !p)}
-                  textareaRef={sandboxRef}
-                />
+              {/* Right Column: YouTube Demo Video inside Score Up double-bordered card */}
+              <div className="lg:col-span-6">
+                <div className="rounded-[32px] border border-border bg-white p-2 shadow-[0_24px_64px_rgba(6,11,19,0.07)]">
+                  <div className="rounded-[24px] border border-border bg-white p-4 sm:p-5">
+                    {/* Card top header */}
+                    <div className="mb-3.5 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <BrandMark className="h-7 w-7 rounded-[8px]" />
+                        <span className="text-sm font-semibold text-black-primary sm:text-base">
+                          {t.hero.videoTitle}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-skill-purple-bg px-3 py-1 text-xs font-semibold text-primary">
+                        <Play className="h-3 w-3 fill-current" aria-hidden />
+                        {t.hero.videoBadge}
+                      </span>
+                    </div>
+
+                    {/* 16:9 YouTube Demo Video */}
+                    <div className="aspect-video w-full overflow-hidden rounded-[18px] border border-border bg-[#0f172a]">
+                      <iframe
+                        className="h-full w-full"
+                        src="https://www.youtube.com/embed/svgKiBKf1m0?autoplay=1&mute=1&loop=1&playlist=svgKiBKf1m0&rel=0"
+                        title="Azamat Klaviatura"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+
+                    {/* Open-source security note */}
+                    <p className="mt-3.5 text-sm leading-relaxed text-black-light">
+                      {t.hero.securityBefore}
+                      <a
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-black-primary underline underline-offset-4 transition-colors hover:text-primary"
+                      >
+                        {t.hero.securityLink}
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                      </a>
+                      {t.hero.securityAfter}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2. METRICS + PURPLE VIDEO PROMO BANNER + WHY CHOOSE US (#ffffff) */}
+        {/* 2. METRICS + PURPLE DOWNLOAD PROMO BANNER + WHY CHOOSE US (#ffffff) */}
         <div className="bg-white py-[96px] lg:py-[132px]">
           <div className="mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
             {/* 3-Column Metrics */}
@@ -379,15 +331,14 @@ function Index() {
               })}
             </div>
 
-            {/* Purple Gradient Video Promo Banner (Score Up App Banner motif) */}
+            {/* Purple Gradient Download & System Tray Promo Banner (Score Up Banner motif) */}
             <section
-              id="demo"
-              className="relative mt-[88px] scroll-mt-28 overflow-hidden rounded-[40px] px-6 py-10 text-white sm:px-10 sm:py-12 lg:mt-[112px] lg:px-14 lg:py-14"
+              className="relative mt-[88px] overflow-hidden rounded-[40px] px-6 py-10 text-white sm:px-10 sm:py-12 lg:mt-[112px] lg:px-14 lg:py-14"
               style={{
                 background: "linear-gradient(135deg, #c197ff 0%, #9259e8 100%)",
               }}
             >
-              {/* Decorative translucent circles (exact Score Up banner motif) */}
+              {/* Decorative translucent circles */}
               <div
                 className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-white/10"
                 aria-hidden
@@ -398,15 +349,15 @@ function Index() {
               />
 
               <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-5">
-                  <h2 className="text-[36px] leading-[1.08] font-bold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[50px]">
+                <div className="lg:col-span-7">
+                  <h2 className="text-[34px] leading-[1.1] font-bold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[50px]">
                     {t.promo.title}
                   </h2>
-                  <p className="mt-5 text-base leading-relaxed text-white/85 sm:text-lg">
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                     {t.promo.subtitle}
                   </p>
 
-                  {/* Translucent Glassmorphic Store-Style Action Buttons */}
+                  {/* Translucent Glassmorphic Action Buttons */}
                   <div className="mt-8 flex flex-wrap gap-3">
                     <a
                       href={DOWNLOAD_URL}
@@ -438,21 +389,59 @@ function Index() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-7">
-                  <LazyVideo />
-                  <p className="mt-3.5 text-center text-sm text-white/90 lg:text-left">
-                    {t.promo.securityBefore}
-                    <a
-                      href={GITHUB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-white/80"
-                    >
-                      {t.promo.securityLink}
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                    </a>
-                    {t.promo.securityAfter}
-                  </p>
+                {/* Right: Clean white-framed Windows Tray & Letter Chips preview */}
+                <div className="lg:col-span-5">
+                  <div className="mx-auto max-w-[380px] rounded-[28px] border border-white/25 bg-white/15 p-2 backdrop-blur-xs">
+                    <div className="rounded-[22px] bg-white p-5 text-black-primary shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
+                      <div className="mb-4 flex items-center gap-3 border-b border-border/80 pb-3.5">
+                        <BrandMark className="h-9 w-9 rounded-[10px]" />
+                        <div>
+                          <p className="text-sm font-bold text-black-primary">
+                            {t.promo.trayTitle}
+                          </p>
+                          <p className="flex items-center gap-1.5 text-xs font-medium text-skill-green">
+                            <span className="h-2 w-2 rounded-full bg-skill-green" />
+                            {t.promo.trayActive}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mb-4 grid grid-cols-4 gap-2">
+                        {[
+                          { pair: "o'→ö", bg: "bg-skill-purple-bg", text: "text-skill-purple" },
+                          { pair: "g'→ğ", bg: "bg-skill-blue-bg", text: "text-skill-blue" },
+                          { pair: "sh→ş", bg: "bg-skill-orange-bg", text: "text-skill-orange" },
+                          { pair: "ch→ç", bg: "bg-skill-green-bg", text: "text-skill-green" },
+                        ].map((chip) => (
+                          <div
+                            key={chip.pair}
+                            className={`rounded-xl ${chip.bg} py-2 text-center text-xs font-bold ${chip.text}`}
+                          >
+                            {chip.pair}
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="space-y-1.5 text-xs sm:text-[13px]">
+                        <div className="flex items-center gap-2.5 rounded-xl bg-background px-3 py-2 font-medium text-black-primary">
+                          <Pause className="h-3.5 w-3.5 text-primary" />
+                          <span>{t.promo.trayPause}</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-black-light">
+                          <Terminal className="h-3.5 w-3.5" />
+                          <span>{t.promo.trayTest}</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium text-black-primary">
+                          <Check className="h-3.5 w-3.5 text-primary" />
+                          <span>{t.promo.trayAutostart}</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 rounded-xl border-t border-border/70 px-3 pt-2.5 pb-1 text-black-light">
+                          <LogOut className="h-3.5 w-3.5" />
+                          <span>{t.promo.trayExit}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
@@ -494,123 +483,15 @@ function Index() {
           </div>
         </div>
 
-        {/* 3. FOUR CORE LETTER CONVERSIONS (#alphabet — #f7f8fa + Perspective Grids) */}
+        {/* 3. HOW IT WORKS — 4 SIMPLE STEPS (#how-it-works — #f7f8fa + Perspective Grids) */}
         <section
-          id="alphabet"
+          id="how-it-works"
           className="relative scroll-mt-20 overflow-hidden bg-background py-[104px] lg:py-[140px]"
         >
           <PerspectiveGrid position="top" />
           <PerspectiveGrid position="bottom" />
 
-          <div className="relative z-10 mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="scoreup-pill-badge">{t.alphabet.badge}</span>
-              <h2 className="mt-5 text-[36px] leading-[1.2] font-semibold text-black-primary sm:text-[44px] lg:text-[52px] lg:leading-[1.22]">
-                {t.alphabet.title}
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-black-light sm:text-xl">
-                {t.alphabet.subtitle}
-              </p>
-            </div>
-
-            <div className="mt-14 space-y-6 md:space-y-10">
-              {t.alphabet.items.map((item, idx) => {
-                const style = ACCENT_STYLES[item.id];
-                const isReversed = idx % 2 === 1;
-
-                return (
-                  <div
-                    key={item.id}
-                    className={`flex flex-col gap-6 md:items-stretch ${
-                      isReversed ? "md:flex-row-reverse" : "md:flex-row"
-                    }`}
-                  >
-                    {/* Wide Double-Bordered Content Card */}
-                    <div className="scoreup-card-shell-white flex-1">
-                      <div className="scoreup-card-inner flex h-full flex-col justify-between p-7 sm:p-10">
-                        <SpiralWatermark className="absolute -right-8 -bottom-8 h-52 w-52" />
-
-                        <div className="relative z-10">
-                          <div className="flex items-center gap-4">
-                            <span
-                              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-white text-2xl font-bold ${style.text}`}
-                            >
-                              {item.to}
-                            </span>
-                            <h3 className="text-2xl font-semibold text-black-primary sm:text-[26px]">
-                              {item.title}
-                            </h3>
-                          </div>
-
-                          <p className="mt-6 max-w-xl text-lg leading-8 text-black-primary/90">
-                            {item.description}
-                          </p>
-
-                          {/* Example word transformation pills */}
-                          <div className="mt-5 flex flex-wrap gap-2.5">
-                            {item.examples.map(([raw, converted]) => (
-                              <span
-                                key={raw}
-                                className={`inline-flex items-center gap-2 rounded-full border ${style.border} ${style.chip} px-4 py-1.5 text-sm font-semibold`}
-                              >
-                                <span className="opacity-75">{raw}</span>
-                                <span aria-hidden>→</span>
-                                <span>{converted}</span>
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="relative z-10 mt-8">
-                          <button
-                            type="button"
-                            onClick={() => handleTryLetter(item.sampleInput)}
-                            className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-[40px] px-6 text-sm font-medium text-white transition-all ${style.button}`}
-                          >
-                            <span>{item.ctaLabel}</span>
-                            <ChevronRight className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Pastel Sculptural Glyph Card (mirrors Score Up's 286px 3D illustration tile) */}
-                    <div className="scoreup-card-shell-white md:w-[286px] md:shrink-0">
-                      <div
-                        className={`relative flex h-full min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-[32px] border border-border/60 p-6 ${style.bg}`}
-                      >
-                        <div className="flex items-baseline gap-3">
-                          <span className="text-3xl font-semibold text-black-light/70">
-                            {item.from}
-                          </span>
-                          <span className={`text-2xl font-bold ${style.text}`} aria-hidden>
-                            →
-                          </span>
-                          <span
-                            className={`text-[84px] leading-none font-bold tracking-tight ${style.text}`}
-                          >
-                            {item.to}
-                          </span>
-                        </div>
-                        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-4 py-1.5 text-sm font-semibold text-black-primary shadow-2xs">
-                          <span className="text-black-light">{item.upperFrom}</span>
-                          <span className={style.text} aria-hidden>
-                            →
-                          </span>
-                          <span className={style.text}>{item.upperTo}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. HOW IT WORKS — 4 SIMPLE STEPS (#how-it-works — #ffffff) */}
-        <section id="how-it-works" className="scroll-mt-20 bg-white py-[104px] lg:py-[140px]">
-          <div className="mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
               <span className="scoreup-pill-badge">{t.howItWorks.badge}</span>
               <h2 className="mt-5 text-[36px] leading-[1.2] font-semibold text-black-primary sm:text-[44px] lg:text-[52px]">
@@ -624,7 +505,7 @@ function Index() {
             <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
               {t.howItWorks.steps.map((step, idx) => (
                 <div key={step.title} className="flex flex-col items-center text-center">
-                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-primary bg-background text-2xl font-semibold text-primary">
+                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-primary bg-white text-2xl font-semibold text-primary">
                     {idx + 1}
                   </div>
                   <h3 className="text-2xl leading-9 font-semibold text-black-primary">
@@ -639,15 +520,9 @@ function Index() {
           </div>
         </section>
 
-        {/* 5. FAQ SECTION (#faq — #f7f8fa + Perspective Grids + Standalone Rounded-32px Cards) */}
-        <section
-          id="faq"
-          className="relative scroll-mt-20 overflow-hidden bg-background py-[104px] lg:py-[140px]"
-        >
-          <PerspectiveGrid position="top" />
-          <PerspectiveGrid position="bottom" />
-
-          <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
+        {/* 4. FAQ SECTION (#faq — #ffffff + Standalone Rounded-32px Cards) */}
+        <section id="faq" className="scroll-mt-20 bg-white py-[104px] lg:py-[140px]">
+          <div className="mx-auto max-w-[920px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <span className="scoreup-pill-badge">{t.faq.badge}</span>
               <h2 className="mt-5 text-[36px] leading-[1.2] font-semibold text-black-primary sm:text-[44px] lg:text-[52px]">
@@ -679,8 +554,8 @@ function Index() {
           </div>
         </section>
 
-        {/* 6. FINAL CTA SECTION (#ffffff + Centered Dotted Globe) */}
-        <section className="relative overflow-hidden bg-white py-[112px] lg:py-[148px]">
+        {/* 5. FINAL CTA SECTION (#f7f8fa + Centered 3D Dotted Globe) */}
+        <section className="relative overflow-hidden bg-background py-[112px] lg:py-[148px]">
           <DottedGlobe className="absolute top-1/2 left-1/2 w-[760px] -translate-x-1/2 -translate-y-1/2 opacity-85 lg:w-[920px]" />
 
           <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -708,7 +583,7 @@ function Index() {
         </section>
       </main>
 
-      {/* 7. FOOTER (#ffffff — Exact Score Up two-tier footer) */}
+      {/* 6. FOOTER (#ffffff — Exact Score Up two-tier footer with real app icon) */}
       <footer className="border-t border-border bg-white pt-16 pb-12">
         <div className="mx-auto max-w-[1296px] px-4 sm:px-6 lg:px-8">
           {/* Top Row */}
